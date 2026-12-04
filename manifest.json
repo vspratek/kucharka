@@ -1,0 +1,8 @@
+{
+  "name": "Naše kuchařka",
+  "short_name": "Kuchařka",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#ffffff"
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "nazev": "Kuřecí na smetaně s brokolicí",
+    "foto": "fotky/kure-smetana.jpg",
+    "cas": "25 min",
+    "suroviny": ["kuřecí", "smetana", "brokolice", "těstoviny"],
+    "postup": [
+      "Nakrájej kuřecí prsa, osol, opepři a zprudka orestuj na pánvi.",
+      "Přidej růžičky brokolice, podlij trochou vody a 5 minut podus.",
+      "Zalij smetanou, nech zhoustnout a smíchej s uvařenými těstovinami."
+    ]
+  },
+  {
+    "nazev": "Rychlé červené čočkové kari",
+    "foto": "fotky/cocka-kari.jpg",
+    "cas": "20 min",
+    "suroviny": ["červená čočka", "kokosové mléko", "rajčata", "rýže"],
+    "postup": [
+      "Na cibulce a česneku krátce rozvoň kari koření.",
+      "Přisyp propláchnutou červenou čočku, zalij krájenými rajčaty a kokosovým mlékem.",
+      "Vař asi 15 minut do změknutí čočky. Podávej s rýží."
+    ]
+  },
+  {
+    "nazev": "Těstoviny s tuňákem a rajčaty",
+    "foto": "fotky/testoviny-tunak.jpg",
+    "cas": "15 min",
+    "suroviny": ["tuňák", "rajčata", "těstoviny", "parmazán"],
+    "postup": [
+      "Dej vařit těstoviny. Na pánvi orestuj česnek a rozpůlená cherry rajčata.",
+      "Přidej tuňáka z konzervy a trochu vody z těstovin.",
+      "Promíchej se scezenými těstovinami a zasyp parmazánem."
+    ]
+  }
+]

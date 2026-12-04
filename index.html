@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naše kuchařka</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ffffff" />
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #656d76;
+      --accent: #d95d39;
+      --accent-soft: #fdece7;
+      --border: #e5e7eb;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .top-bar {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      margin-right: auto;
+    }
+
+    #search {
+      flex: 1 1 220px;
+      max-width: 360px;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    #search:focus { border-color: var(--accent); }
+
+    .filters-wrap {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .chip.reset {
+      background: transparent;
+      border-style: dashed;
+      color: var(--muted);
+    }
+
+    main { padding: 1.25rem 0 3rem; }
+
+    .status {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #ecece8;
+      display: block;
+    }
+
+    .card-body {
+      padding: 0.9rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    .card-time {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      background: var(--accent-soft);
+      color: #9a381d;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    dialog {
+      border: none;
+      border-radius: var(--radius);
+      padding: 0;
+      max-width: 600px;
+      width: calc(100% - 2rem);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
+      background: #ecece8;
+    }
+
+    .modal-content { padding: 1.25rem; }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-header h2 { margin: 0; font-size: 1.3rem; }
+
+    .close-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-steps {
+      padding-left: 1.2rem;
+      margin: 1rem 0 0;
+    }
+
+    .modal-steps li { margin-bottom: 0.45rem; }
+
+    .error-box {
+      background: #fff3cd;
+      border: 1px solid #ffe69c;
+      color: #664d03;
+      padding: 1rem;
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="top-bar">
+        <h1>Naše kuchařka</h1>
+        <input id="search" type="search" placeholder="Hledat recept nebo surovinu..." />
+      </div>
+      <div id="filters" class="filters-wrap"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status" class="status"></div>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <dialog id="modal">
+    <img id="modal-img" class="modal-img" alt="" />
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title"></h2>
+          <div id="modal-time" class="card-time"></div>
+        </div>
+        <button id="modal-close" class="close-btn" aria-label="Zavřít">&times;</button>
+      </div>
+      <div id="modal-tags" class="tags"></div>
+      <ol id="modal-steps" class="modal-steps"></ol>
+    </div>
+  </dialog>
+
+  <script>
+    const PLACEHOLDER_IMG =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+          <rect width="400" height="300" fill="#ecece8"/>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+                fill="#8c929a" font-family="sans-serif" font-size="16">Chybí fotka</text>
+        </svg>`
+      );
+
+    let recepty = [];
+    const vybraneSuroviny = new Set();
+
+    const searchEl = document.getElementById("search");
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
+    const statusEl = document.getElementById("status");
+    const modal = document.getElementById("modal");
+
+    function renderFilters() {
+      const vsechnySuroviny = [
+        ...new Set(recepty.flatMap((r) => r.suroviny.map((s) => s.toLowerCase().trim())))
+      ].sort((a, b) => a.localeCompare(b, "cs"));
+
+      filtersEl.innerHTML = "";
+
+      for (const surovina of vsechnySuroviny) {
+        const btn = document.createElement("button");
+        btn.className = "chip" + (vybraneSuroviny.has(surovina) ? " active" : "");
+        btn.textContent = surovina;
+        btn.addEventListener("click", () => {
+          if (vybraneSuroviny.has(surovina)) {
+            vybraneSuroviny.delete(surovina);
+          } else {
+            vybraneSuroviny.add(surovina);
+          }
+          renderFilters();
+          renderGrid();
+        });
+        filtersEl.appendChild(btn);
+      }
+
+      if (vybraneSuroviny.size > 0) {
+        const resetBtn = document.createElement("button");
+        resetBtn.className = "chip reset";
+        resetBtn.textContent = "Zrušit filtr ✕";
+        resetBtn.addEventListener("click", () => {
+          vybraneSuroviny.clear();
+          renderFilters();
+          renderGrid();
+        });
+        filtersEl.appendChild(resetBtn);
+      }
+    }
+
+    function renderGrid() {
+      const dotaz = searchEl.value.toLowerCase().trim();
+
+      const filtrovane = recepty.filter((r) => {
+        const surovinyNorm = r.suroviny.map((s) => s.toLowerCase().trim());
+        const sediSuroviny = [...vybraneSuroviny].every((s) => surovinyNorm.includes(s));
+        const sediText =
+          !dotaz ||
+          r.nazev.toLowerCase().includes(dotaz) ||
+          surovinyNorm.some((s) => s.includes(dotaz));
+        return sediSuroviny && sediText;
+      });
+
+      statusEl.textContent = `Zobrazeno ${filtrovane.length} z ${recepty.length} receptů`;
+      gridEl.innerHTML = "";
+
+      for (const recept of filtrovane) {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.addEventListener("click", () => openModal(recept));
+
+        const img = document.createElement("img");
+        img.className = "card-img";
+        img.src = recept.foto || PLACEHOLDER_IMG;
+        img.alt = recept.nazev;
+        img.loading = "lazy";
+        img.onerror = () => { img.src = PLACEHOLDER_IMG; };
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const title = document.createElement("h2");
+        title.className = "card-title";
+        title.textContent = recept.nazev;
+
+        if (recept.cas) {
+          const time = document.createElement("span");
+          time.className = "card-time";
+          time.textContent = recept.cas;
+          title.appendChild(time);
+        }
+
+        const tags = document.createElement("div");
+        tags.className = "tags";
+        for (const s of recept.suroviny) {
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = s;
+          tags.appendChild(tag);
+        }
+
+        body.append(title, tags);
+        card.append(img, body);
+        gridEl.appendChild(card);
+      }
+    }
+
+    function openModal(recept) {
+      const img = document.getElementById("modal-img");
+      img.src = recept.foto || PLACEHOLDER_IMG;
+      img.alt = recept.nazev;
+      img.onerror = () => { img.src = PLACEHOLDER_IMG; };
+
+      document.getElementById("modal-title").textContent = recept.nazev;
+      document.getElementById("modal-time").textContent = recept.cas || "";
+
+      const tagsEl = document.getElementById("modal-tags");
+      tagsEl.innerHTML = "";
+      for (const s of recept.suroviny) {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = s;
+        tagsEl.appendChild(tag);
+      }
+
+      const stepsEl = document.getElementById("modal-steps");
+      stepsEl.innerHTML = "";
+      for (const krok of recept.postup) {
+        const li = document.createElement("li");
+        li.textContent = krok;
+        stepsEl.appendChild(li);
+      }
+
+      modal.showModal();
+    }
+
+    document.getElementById("modal-close").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+    searchEl.addEventListener("input", renderGrid);
+
+    fetch("recepty.json")
+      .then((res) => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then((data) => {
+        recepty = data;
+        renderFilters();
+        renderGrid();
+      })
+      .catch(() => {
+        gridEl.innerHTML = `
+          <div class="error-box">
+            <strong>Nepodařilo se načíst <code>recepty.json</code>.</strong><br/>
+            Pokud jsi soubor otevřel přímo přes dvojklik (<code>file://</code>), prohlížeč z bezpečnostních důvodů blokuje načítání JSONu.
+            Spusť ve složce lokální server (např. <code>python -m http.server 8000</code>) a otevři <code>http://localhost:8000</code>.
+          </div>
+        `;
+      });
+  </script>
+</body>
+</html>
