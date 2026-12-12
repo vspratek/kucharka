@@ -1,13 +1,13 @@
 [
   {
-    "nazev": "Kuřecí na smetaně s brokolicí",
-    "foto": "fotky/kure-smetana.jpg",
+    "nazev": "Banana Pancakes",
+    "foto": "fotky/banana_pancakes.jpg",
     "cas": "25 min",
-    "suroviny": ["kuřecí", "smetana", "brokolice", "těstoviny"],
+    "suroviny": ["banana", "blueberry", "egg", "chocolate"],
     "postup": [
-      "Nakrájej kuřecí prsa, osol, opepři a zprudka orestuj na pánvi.",
-      "Přidej růžičky brokolice, podlij trochou vody a 5 minut podus.",
-      "Zalij smetanou, nech zhoustnout a smíchej s uvařenými těstovinami."
+      "Ingredients: 1 banana, 1 egg, 50g flour, 50ml milk, bluberries, chocolate, chia seeds, 2 little spoons of sweetener",
+      "Portions: 2",
+      "Smash 1 banana, add the rest of the ingerdients, stir and pan fry, serve with yougurt :)",
     ]
   },
   {
