@@ -425,12 +425,12 @@
         renderFilters();
         renderGrid();
       })
-      .catch(() => {
-        gridEl.innerHTML = `
-          <div class="error-box">
-            <strong>Nepodařilo se načíst <code>recepty.json</code>.</strong><br/>
-            Pokud jsi soubor otevřel přímo přes dvojklik (<code>file://</code>), prohlížeč z bezpečnostních důvodů blokuje načítání JSONu.
-            Spusť ve složce lokální server (např. <code>python -m http.server 8000</code>) a otevři <code>http://localhost:8000</code>.
+      .catch((err) => {
+        console.error(err);
+          gridEl.innerHTML = `
+            <div class="error-box">
+            <strong>Chyba při načítání kuchařky:</strong><br/>
+            <code>${err.message}</code>
           </div>
         `;
       });
